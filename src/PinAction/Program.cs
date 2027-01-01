@@ -133,7 +133,7 @@ namespace PinAction
 
 
                 // 操作前检查
-                // 检查是否已经是哈希值（40个十六进制字符）
+                // 检查是否已经是全长哈希值（40或64个十六进制字符）
                 if (HashRegex().IsMatch(tag))
                 {
                     AnsiConsole.MarkupLine($"{Print.MSHead.Information} {string.Format(Strings.SkippingAlreadyPinnedHashes, Markup.Escape($"{repo}@{tag}"))}");
@@ -332,10 +332,10 @@ namespace PinAction
         private static partial Regex UsesRegex();
 
         /// <summary>
-        /// 判断给定字符串是否为 40 位十六进制提交哈希。
+        /// 判断给定字符串是否为 40 位或 64 位十六进制提交哈希。
         /// </summary>
-        /// <returns>用于验证 SHA-1 哈希格式的正则对象。</returns>
-        [GeneratedRegex(@"^[a-fA-F0-9]{40}$")]
+        /// <returns>用于验证 SHA-1 或 SHA-256 哈希格式的正则对象。</returns>
+        [GeneratedRegex("^(?:[a-fA-F0-9]{40}|[a-fA-F0-9]{64})$")]
         private static partial Regex HashRegex();
 
         /// <summary>

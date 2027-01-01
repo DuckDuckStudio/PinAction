@@ -213,6 +213,7 @@ namespace PinAction.Tests
             string[] originalLines =
             [
                 $"      uses: owner/repo@{CommitSha}",
+                "      uses: owner/repo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
                 "      uses: local-action@v1",
                 "      uses: owner/repo/path@v1"
             ];
